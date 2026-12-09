@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AIに開発体制を進化させる</title>
     <!--
-      2本目のLT（2026-12-10、5分枠・13枚）。1本目（../）の続き。
-      図の配置を細かく決めたいので、1本目と違い本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約4分。
+      2本目のLT（2026-12-10、5〜10分枠・9枚）。1本目（../）の続き。
+      図の配置を細かく決めたいので、1本目と違い本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約5分。
     -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
@@ -41,7 +41,7 @@
       .reveal strong { color: var(--green); }
       .reveal a { text-decoration: underline; text-underline-offset: 3px; }
 
-      /* 部の見出し（第一部・第二部…） */
+      /* 話の区切りの見出し */
       .part {
         display: inline-block;
         font-size: 0.5em;
@@ -101,8 +101,6 @@
       .flow .step.human { border-color: #1f2328; font-weight: 700; }
       .flow .step.ai { border-color: var(--green); background: var(--green-bg); }
       .flow .arrow { align-self: center; color: var(--gray); font-weight: 700; }
-      .flow-label { font-size: 0.55em; font-weight: 700; color: var(--gray); margin: 0.7em 0 0.25em; }
-      .heavy .step { height: 3.6em; }
       .legend { font-size: 0.5em; color: var(--gray); margin-top: 0.4em; }
       .legend b { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; vertical-align: -0.1em; margin: 0 0.2em 0 0.8em; }
 
@@ -131,33 +129,7 @@
       .three > div.ai { border-color: var(--green); background: var(--green-bg); color: var(--green); }
       .three .arrow { flex: 0; border: none; color: var(--gray); }
 
-      /* 番号つきの学び */
-      .num {
-        display: inline-flex;
-        width: 1.6em;
-        height: 1.6em;
-        border-radius: 50%;
-        background: var(--green);
-        color: #fff;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        margin-right: 0.3em;
-      }
-      .rows { font-size: 0.85em; }
-      .rows dt { font-weight: 700; margin-top: 0.3em; }
-      .rows dd { margin: 0 0 0.2em 1.9em; }
-      .rows dd small { font-size: 0.78em; }
-
-      /* 最後のスライドの進化ループ */
-      .loop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em; font-size: 0.95em; margin-top: 0.2em; }
-      .loop span.s { background: #fff; border: 1px solid var(--green); border-radius: 6px; padding: 0.05em 0.4em; }
-      .loop span.a { color: var(--gray); }
-      .checks { font-size: 0.6em; margin-top: 0.6em; display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center; }
-      .checks .ok { background: var(--green-bg); color: var(--green); border-radius: 999px; padding: 0.1em 0.8em; font-weight: 700; }
-
-      /* 第三部（CarTaGraphEvol） */
-      .part.p3 { color: #5b3fa0; background: #efe9fb; }
+      /* スマホの画面と数字 */
       .split { display: grid; grid-template-columns: 1fr auto; gap: 1em; align-items: start; }
       .phones { display: flex; gap: 0.4em; }
       .phone {
@@ -171,9 +143,6 @@
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
       }
       .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; }
-      .phone.sm { width: 100%; height: 210px; border-width: 4px; border-radius: 16px; }
-      .routes .route { display: flex; flex-direction: column; gap: 0.35em; }
-      .routes .card { font-size: 0.62em; }
       .stats { margin-top: 0.3em; }
       .stat {
         border: 1px solid var(--line);
@@ -186,9 +155,22 @@
       }
       .stat b { display: block; font-size: 2.3em; line-height: 1.1; color: #1f2328; }
       .stat b small { font-size: 0.4em; color: var(--gray); margin-left: 0.15em; }
-      .reveal ul.tight { font-size: 0.68em; margin-top: 0.2em; }
-      .reveal ul.tight li { margin: 0.35em 0; }
       .reveal code { font-size: 0.9em; background: #f0f2f4; padding: 0 0.25em; border-radius: 4px; }
+
+      /* 困ったこと → 足したもの の表 */
+      .reveal table.history { width: 100%; margin: 0; font-size: 0.74em; line-height: 1.4; }
+      .reveal table.history th { font-size: 0.8em; color: var(--gray); border-bottom: 2px solid var(--line); }
+      .reveal table.history td { padding: 0.5em 0.6em; vertical-align: middle; }
+      .reveal table.history small { white-space: nowrap; }
+
+      /* 遊ぶ画面の3つの入口 */
+      .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; text-align: center; }
+      .entry .phone { margin: 0 auto 0.4em; }
+      .entry > div { font-size: 0.7em; line-height: 1.45; }
+      .entry h3 { font-size: 1.25em; margin: 0 0 0.1em; }
+
+      .reveal ul.closing { font-size: 0.85em; }
+      .reveal .links { font-size: 0.7em; margin-top: 1em; }
 
       .back {
         position: fixed;
@@ -206,310 +188,205 @@
       <div class="slides">
         <!-- 1. タイトル／結論 -->
         <section class="title-slide">
-          <h1>AIに開発体制を<br />進化させる</h1>
-          <p class="lead">
-            実務でも個人開発でも、止まった理由は似ていた。<br />
-            速くなったのは、<span class="muted">AIに全部任せたから</span>ではなく、<br />
-            <strong>検証できる単位に切って、人間が判断に残る形</strong>へ変えたから。
-          </p>
-          <p class="meta">2026-12-10 LT ／ 前回「<a href="../">AIと開発体制ごと進化させる</a>」の続き</p>
-          <aside class="notes">
-            AIに開発体制を進化させる、という話です。先に結論です。実務でも個人開発でも、止まった理由は似ていました。速くなったのは、AIに全部任せたからではなく、検証できる単位に切って、人間が判断に残る形へ変えたからです。
-          </aside>
-        </section>
-
-        <!-- 2. 実務：課題 -->
-        <section>
-          <span class="part">第一部 ・ 実務</span>
-          <h2>PBI単位では、確認で読む量が膨らんでいた</h2>
-          <p class="flow-label">これまで：PBI をまるごと</p>
-          <div class="flow heavy">
-            <div class="step ai">設計<br />（PBI全体）</div>
-            <div class="arrow">→</div>
-            <div class="step human">チェック<br />（全部読む）</div>
-            <div class="arrow">→</div>
-            <div class="step ai">実装<br />（PBI全体）</div>
-          </div>
-          <div class="grid g2" style="margin-top: 0.8em">
-            <div class="card good"><h3>手戻り … 少なかった</h3>先に固めているので、ひっくり返ることは少ない</div>
-            <div class="card bad"><h3>確認 … 読む量が多すぎた</h3>1回のチェックで読む設計と差分が大きく、そこで詰まる</div>
-          </div>
-          <div class="key amber">スクラムなのに、アジャイル感がない</div>
-          <aside class="notes">
-            第一部、実務です。PBI単位で、先に設計、チェック、実装と回していました。課題は手戻りではありません。手戻りはむしろ少なかった。問題は、確認のために読む量が膨らんで、スピードが出なかったことです。スクラムなのに、アジャイル感がありませんでした。
-          </aside>
-        </section>
-
-        <!-- 3. 実務：変えたこと -->
-        <section>
-          <span class="part">第一部 ・ 実務</span>
-          <h2>タスクを先に切り、小さく進めて速く直す</h2>
-          <p class="flow-label">いま：人間が先にタスクへ割る</p>
-          <div class="flow">
-            <div class="step human">人間が<br />PBIをタスクに割る</div>
-            <div class="arrow">→</div>
-            <div class="step ai">タスクごとに<br />実装＋設計書</div>
-            <div class="arrow">→</div>
-            <div class="step human">小さく<br />確認</div>
-            <div class="arrow">→</div>
-            <div class="step ai">ずれたら<br />すぐ直す</div>
-          </div>
-          <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間 <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI</p>
-          <ul style="font-size: 0.72em; margin-top: 0.5em">
-            <li>設計書は<strong>事前の承認文書ではなく、実装と一緒に育つ記録</strong></li>
-            <li>確認する単位が小さくなり、読む量が分散した</li>
-            <li>手戻りは出る。でも AI の修正が速いので取り返せる<br /><small>前回の「楽観ロック」と同じ：先に固める（悲観ロック）から、ぶつかったら直すへ</small></li>
-            <li>Opus にしてから手戻りが大きく減った<small>（実感。測ってはいない）</small></li>
-          </ul>
-          <div class="key">設計を先に固めるのではなく、タスクを先に切る</div>
-          <aside class="notes">
-            そこで、先に人間がPBIをタスクに割り、各タスクで実装と設計書をまとめてAIに作らせました。設計書は事前の承認文書ではなく、実装と一緒に育つ記録です。確認の単位が小さくなり、読む量が分散しました。手戻りは出ますが、AIの修正が速いので取り返せます。前回の楽観ロックと同じ考え方です。Opusで手戻りが大きく減った実感もあります。設計を先に固めるのではなく、タスクを先に切る、です。
-          </aside>
-        </section>
-
-        <!-- 4. 個人開発：迷走 -->
-        <section>
-          <span class="part p2">第二部 ・ 個人開発</span>
-          <h2>体制は回っても、作るものは定まらなかった</h2>
-          <div class="grid g4">
-            <div class="card">
-              <span class="tag">CarTaGraphFantasy</span>
-              <h3>育ちすぎた</h3>
-              仕様・Web・API・プロセスまで育ったが、大きくなって目的が曖昧に
-            </div>
-            <div class="card">
-              <span class="tag">evolving-todo</span>
-              <h3>体制だけ抜き出した</h3>
-              開発体制そのものを小さなサンプルに。前回のLT
-            </div>
-            <div class="card">
-              <span class="tag">CarTaGraphAdventure</span>
-              <h3>小さく始めた</h3>
-              …が、挫折
-            </div>
-            <div class="card">
-              <span class="tag">CarTaGraphBoard</span>
-              <h3>遊びから先に</h3>
-              体験を先に作ろうとしたが、状態が見えずに詰まった
-            </div>
-          </div>
-          <div class="key amber">体制が回ること ≠ 作るものが定まること</div>
-          <aside class="notes">
-            第二部、個人開発です。Fantasyは育ちすぎて目的が曖昧になり、体制だけを抜き出したのが前回のevolving-todo。小さく始めたAdventureは挫折し、遊びから作ったBoardは状態が見えず詰まりました。体制が回ることと、作るものが定まることは別でした。
-          </aside>
-        </section>
-
-        <!-- 5. 個人開発：藍子のゲームブック -->
-        <section>
-          <span class="part p2">第二部 ・ 個人開発</span>
-          <h2>藍子のゲームブックは、遊べる2本が完成した</h2>
-          <div class="grid g2">
-            <div class="card">
-              <h3>進め方</h3>
-              <ul>
-                <li>AI の粗い出力に、フィードバックを返す</li>
-                <li>コード品質は最低限。遊べる形を優先</li>
-              </ul>
-            </div>
-            <div class="card good">
-              <h3>完成条件が具体的だった</h3>
-              <p style="font-size: 1.25em; font-weight: 800; margin: 0.2em 0">「遊べる」「藍子らしい」</p>
-              <span class="muted">遊べば、合っているか確かめられる</span>
-            </div>
-          </div>
-          <p style="font-size: 0.68em; margin-top: 0.8em">
-            できたもの：「辺境ギルドの冒険者（陽だまりの章）」「ゆるふわソロキャンアイランド」<br />
-            <small>ブラウザで無料・登録不要 ― <a href="https://hibohiboo.github.io/aiko/">hibohiboo.github.io/aiko</a></small>
-          </p>
-          <div class="key">検証できる完成形が、近くにあった</div>
-          <aside class="notes">
-            一方、藍子のゲームブックは、粗い出力にフィードバックを返し、コード品質より遊べる形を優先して、2本完成しました。完成条件が「遊べる」「藍子らしい」と具体的で、確かめられたからです。
-          </aside>
-        </section>
-
-        <!-- 6. 共通の学び -->
-        <section>
-          <span class="part common">共通の学び</span>
-          <h2>実務でも個人開発でも、効いたのは同じだった</h2>
-          <dl class="rows">
-            <dt><span class="num">1</span>人間が先に割る</dt>
-            <dd><small>目的と境界は人間が決める ― 実務：PBIをタスクに ／ 個人：完成条件を「遊べる」に</small></dd>
-            <dt><span class="num">2</span>実装と記録を合わせる</dt>
-            <dd><small>設計書・状態・ログを後回しにしない ― 見えないと、確かめられない</small></dd>
-            <dt><span class="num">3</span>小さく確認する</dt>
-            <dd><small>検証できる単位で見る ― 実務：タスクごと ／ 個人：遊んで確かめる</small></dd>
-          </dl>
-          <div class="key">手戻りゼロのために先に固めるより、<br />手戻りしても速く直せる形のほうが進む場面がある</div>
-          <aside class="notes">
-            効いたのは同じでした。人間が先に割る。実装と記録を合わせる。小さく確認する。プロセスを足すのは、検証のループが短くなるときだけです。手戻りゼロのために固めるより、速く直せる形のほうが進む場面があります。
-          </aside>
-        </section>
-
-        <!-- 7. 第三部：CarTaGraphEvol を始めた -->
-        <section>
-          <span class="part p3">第三部 ・ そして、その日のうちに</span>
           <div class="split">
             <div>
-              <h2>学びを入れて、<br />CarTaGraphEvol を始めた</h2>
-              <p class="muted" style="font-size: 0.62em; margin-top: -0.5em">遊んだ人の提案で、シナリオが進化していくゲームブック（非同期TRPG）</p>
-              <div class="grid g2 stats">
-                <div class="stat"><b>4<small>日</small></b>12/6 に始めて、12/9 まで</div>
-                <div class="stat"><b>41<small>本</small></b>マージした PR</div>
-                <div class="stat"><b>3<small>本</small></b>遊べるシナリオ（26場面）<br /><small>＋準備中 2本</small></div>
-                <div class="stat"><b>22<small>件</small></b>決定の記録<br /><small>採らなかった案つき</small></div>
-              </div>
-              <div class="key" style="font-size: 0.75em">前作を持ち込まず、「冒険者試験」1本・5場面から</div>
+              <h1>AIに開発体制を<br />進化させる</h1>
+              <p class="lead">
+                育児で、PCの前に座れない。<br />
+                だから<strong>スマホだけで回る開発体制</strong>に、<br />
+                AIと作り替えた話
+              </p>
+              <p class="meta">2026-12-10 LT ／ 前回「<a href="../">AIと開発体制ごと進化させる</a>」の続き</p>
             </div>
             <div class="phones">
-              <figure class="phone"><img src="img/home.webp" alt="シナリオを選ぶ画面" /></figure>
-              <figure class="phone"><img src="img/play.webp" alt="冒険者試験の受付の場面" /></figure>
+              <figure class="phone"><img src="img/play.webp" alt="作っているゲームブックの、冒険者試験の場面" /></figure>
             </div>
           </div>
           <aside class="notes">
-            そして、この学びを入れて、その日のうちに始めたのがCarTaGraphEvolです。遊んだ人の提案でシナリオが進化するゲームブックです。前作を持ち込まず、1本5場面から始めて、4日でPRを41本マージし、遊べるシナリオは3本になりました。
+            AIに開発体制を進化させる、という話をします。最近、育児でPCの前に座れません。それでも個人開発を続けたくて、スマホだけで回る開発体制に、AIと作り替えました。右の画面が、いま作っているゲームブックです。
           </aside>
         </section>
 
-        <!-- 8. 遊び方 -->
+        <!-- 2. 前回のあと -->
         <section>
-          <span class="part p3">第三部 ・ CarTaGraphEvol</span>
-          <div class="split">
-            <div>
-              <h2>札を1枚出して進む、<br />スマホのゲームブック</h2>
-              <ul class="tight">
-                <li>場面ごとに、手札から札を<strong>1枚</strong>出す。場面は札そのものか、札の系統（力・身軽・知恵・話術・観察）に応える</li>
-                <li>判定は <strong>2d6＋能力値</strong>。能力値は「手札にあるその系統の札の枚数」</li>
-                <li>仲間・持ち物の札、傷、相談すると増える札、持っている札で変わる場面</li>
-                <li>手札に無いことは、<strong>白紙の札</strong>に書いて出す → 作者への提案になる</li>
-              </ul>
-              <div class="key" style="font-size: 0.75em">遊びながら足した（決定 0009〜0022）</div>
-            </div>
-            <div class="phones">
-              <figure class="phone"><img src="img/hand.webp" alt="場面の札と手札" /></figure>
-              <figure class="phone"><img src="img/blank.webp" alt="白紙の札に書く" /></figure>
-            </div>
-          </div>
+          <span class="part p2">前回のあと</span>
+          <h2>体制は立派に育った。ゲームは進まなかった</h2>
+          <table class="history">
+            <thead>
+              <tr><th>リポジトリ</th><th>進め方の文書</th><th>どうなったか</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CarTaGraphFantasy</td><td>約1000行</td><td>大きくなりすぎて、やりたいことが曖昧に</td></tr>
+              <tr><td>CarTaGraphAdventure</td><td>約1000行</td><td>小さく始めたのに、体制を持ち込んで3日で同じ重さに</td></tr>
+              <tr><td>CarTaGraphBoard</td><td>上限400行</td><td>紙の設計から始めたが、いまの状態が分からず停滞</td></tr>
+            </tbody>
+          </table>
+          <div class="key amber">Adventure のゲームの仕様は約100行。進め方の文書のほうが10倍あった</div>
           <aside class="notes">
-            遊び方はシンプルで、場面ごとに手札から札を1枚出します。判定は2d6に、手札にあるその系統の札の枚数を足すだけです。手札に無いことは、白紙の札に書いて出すと、作者への提案になります。
+            前回のLTでは、開発の進め方もAIと改善していく、という話をしました。その後どうなったか。体制は立派に育ちましたが、ゲームは進みませんでした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
           </aside>
         </section>
 
-        <!-- 9. 1回の作業 -->
+        <!-- 3. スマホで困ること -->
         <section>
-          <span class="part p3">第三部 ・ CarTaGraphEvol</span>
-          <h2>1回の作業も「人間が割り、AIが作り、人間が判断する」</h2>
+          <span class="part">作り直し ・ CarTaGraphEvol</span>
+          <h2>体制は置いてきて、スマホで困ることだけ解く</h2>
+          <table class="history">
+            <thead>
+              <tr><th>PCが無いと困ること</th><th>置き換えたもの</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>手元で動かして確かめられない</td><td><strong>PR ごとのプレビュー URL</strong></td></tr>
+              <tr><td>見た目が崩れても気づきにくい</td><td><strong>スクリーンショットを CI が比べる</strong>（VRT）</td></tr>
+              <tr><td>時間が細切れで、会話の続きを忘れる</td><td><strong>途中の状態は Issue に書く</strong><br /><small>いまどこまで・次にやること・決めてほしいこと</small></td></tr>
+              <tr><td>長い文書を読めない</td><td><strong>進め方は2ファイル・109行</strong><br /><small>150行を超えるとテストが落ちる</small></td></tr>
+            </tbody>
+          </table>
+          <aside class="notes">
+            そこで、体制は持ち込まずに作り直しました。CarTaGraphEvolです。解くのは、スマホで困ることだけです。手元で動かせないので、PRごとにプレビューのURLを出す。見た目はCIがスクリーンショットで比べる。時間が細切れなので、途中の状態はAIにIssueへ書いてもらう。長い文書は読めないので、進め方は109行。150行を超えるとテストが落ちます。
+          </aside>
+        </section>
+
+        <!-- 4. 1回の作業 -->
+        <section>
+          <span class="part">スマホで回す</span>
+          <h2>人間がやるのは、遊ぶ・注文する・マージする</h2>
           <div class="flow">
-            <div class="step human">人間が遊んで<br />Issue に注文</div>
+            <div class="step human">遊んで<br />Issue に注文</div>
             <div class="arrow">→</div>
             <div class="step ai">AI が<br />1 Issue ＝ 1 PR</div>
             <div class="arrow">→</div>
-            <div class="step ai">CI：チェック一式<br />見た目の比較（VRT）<br />PR ごとのプレビュー</div>
+            <div class="step ai">CI がチェックして<br />プレビューを出す</div>
             <div class="arrow">→</div>
-            <div class="step human">人間がスマホで<br />プレビューを遊んで<br />マージ</div>
+            <div class="step human">スマホで遊んで<br />マージ</div>
           </div>
-          <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間 <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI・機械</p>
-          <div class="grid g3" style="margin-top: 0.4em">
-            <div class="card"><h3>守り続けることは検査に</h3>注文の中の「今後もずっと」は、文で書き足す前に検査にできないか考える</div>
-            <div class="card"><h3>途中の状態は Issue に</h3>会話は消える。区切りごとに「いまどこまで・次・決めてほしいこと」をコメント</div>
-            <div class="card"><h3>見た目は見本帳で相談</h3><code>#/catalog</code> に部品を本物で並べ、それを見ながら決める</div>
+          <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間（スマホ） <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI・機械</p>
+          <div class="grid g3 stats">
+            <div class="stat"><b>40<small>本</small></b>12/6 に始めて、マージした PR<br />（後で話す、PCでの見直し7本は別）</div>
+            <div class="stat"><b>3<small>本</small></b>遊べるシナリオ</div>
+            <div class="stat"><b>朝 7:35</b>12/9 は、2分足らずで<br />3本続けてマージ</div>
           </div>
-          <div class="key">第一部と同じ形：タスク（Issue）を先に切り、小さく確かめる</div>
+          <div class="key">PCの前の1時間ではなく、スマホの数分で1歩進む</div>
           <aside class="notes">
-            作り方も第一部と同じ形です。人間が遊んでIssueに注文を書き、AIが1つのIssueにつき1つのPRを作ります。CIがチェックと見た目の比較、プレビューを出し、人間はスマホでプレビューを遊んでマージします。
+            1回の作業はこうです。人間は、スマホで遊んで、気になったことをIssueに注文します。AIが1つのIssueにつき1つのPRを作り、CIがチェックしてプレビューを出す。人間はそれを遊んで、よければマージします。12月6日に始めて、マージしたPRは40本。昨日の朝は、7時35分から続けて3本マージしていました。PCの前の1時間ではなく、スマホの数分で1歩進みます。
           </aside>
         </section>
 
-        <!-- 10. 進化ループ -->
+        <!-- 5. 体制の進化 -->
         <section>
-          <span class="part p3">第三部 ・ CarTaGraphEvol</span>
-          <h2>遊ぶ画面から、3つの道でリポジトリへ戻る</h2>
-          <div class="grid g3 routes">
-            <div class="route">
-              <figure class="phone sm"><img src="img/blank.webp" alt="白紙の札" /></figure>
-              <div class="card"><h3>白紙の札 → 提案の Issue</h3>場面の札・応えとして取り込み、出どころに Issue 番号を書く。「提案」で反映済み／見送りが見える</div>
-            </div>
-            <div class="route">
-              <figure class="phone sm"><img src="img/report.webp" alt="気づきを書く" /></figure>
-              <div class="card"><h3>気づき → 状態ごと Issue</h3>場面・直前の応え・手札・アプリの版を添える。直す前に、その場面をスクリプトで作り直す</div>
-            </div>
-            <div class="route">
-              <figure class="phone sm"><img src="img/edit.webp" alt="文を直す" /></figure>
-              <div class="card"><h3>文を直す → そのまま PR</h3>場面の文をその場で書き換えて PR に。CI が通ればマージ（実例あり）</div>
-            </div>
-          </div>
-          <div class="key amber">ただし、提案の取り込みはまだ 0 件。応え 88 件はすべて作者の種（seed）</div>
+          <span class="part">体制の進化</span>
+          <h2>困るたびに注文すると、体制のほうが変わる</h2>
+          <table class="history">
+            <thead>
+              <tr><th></th><th>スマホで困った</th><th>AI が体制に足した</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>12/6<br /><small>#29</small></td><td>「ちょっと会話直したいくらいなら、自分でその場でやりたい」</td><td>遊ぶ画面で文を直して、<strong>そのまま PR にするボタン</strong></td></tr>
+              <tr><td>12/6〜7<br /><small>#31 #34</small></td><td>使ってみたら、入力欄がキーボードに隠れる</td><td>報告して、直してもらう（2回）</td></tr>
+              <tr><td>12/8<br /><small>#46</small></td><td>マージしないと、スマホで確かめられない</td><td><strong>PR ごとのプレビュー</strong></td></tr>
+              <tr><td>12/8<br /><small>#58</small></td><td>スクショを撮ってチャットに貼るのが手間</td><td>場面の状態ごと送る<strong>「気づき」ボタン</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="key">先に体制を設計しない。困ってから、1つずつ足す</div>
           <aside class="notes">
-            遊ぶ画面からは、3つの道でリポジトリに戻れます。白紙の札は提案のIssueに、気づきは状態ごとIssueに、文の直しはそのままPRになります。ただ、遊んだ人の提案の取り込みは、まだ0件です。
+            ここが今日の本題です。この体制は、最初から設計したものではありません。会話文くらい自分でその場で直したい、と注文したら、遊ぶ画面からPRを作るボタンができました。使ってみると入力欄がキーボードに隠れたので、それも直してもらう。マージ前に確かめたいと言えば、プレビューができる。スクショを貼るのが手間だと言えば、状態ごと送るボタンができる。困ってから、1つずつ足しています。
           </aside>
         </section>
 
-        <!-- 11. 状態が見える -->
+        <!-- 6. 遊ぶ画面が開発の入口 -->
         <section>
-          <span class="part p3">第三部 ・ CarTaGraphEvol</span>
-          <div class="split">
-            <div>
-              <h2>Board で詰まった<br />「状態の見えなさ」を潰す</h2>
-              <ul class="tight">
-                <li><strong>冒険者証</strong>：生まれ・得意・能力値・手札を、遊ぶ途中でも開ける</li>
-                <li>傷の数（○○○）・直前の結果・結末に残る足跡</li>
-                <li>気づきの Issue に、場面と手札とアプリの版を添える</li>
-                <li>正は1か所：シナリオは <code>scenarios/*.json</code>、形は zod の schema、ルールブックはアプリの中</li>
+          <span class="part">体制の進化</span>
+          <h2>遊ぶ画面が、そのまま開発の入口になった</h2>
+          <div class="entries">
+            <div class="entry">
+              <figure class="phone"><img src="img/blank.webp" alt="白紙の札に、やりたいことを書く画面" /></figure>
+              <div><h3>提案</h3>手札に無いことを書く<br /><strong>→ Issue</strong></div>
+            </div>
+            <div class="entry">
+              <figure class="phone"><img src="img/report.webp" alt="気づきを書いて送る画面" /></figure>
+              <div><h3>気づき</h3>場面と手札も一緒に送る<br /><strong>→ AI が同じ場面を再現</strong></div>
+            </div>
+            <div class="entry">
+              <figure class="phone"><img src="img/edit.webp" alt="場面の文を書き換える画面" /></figure>
+              <div><h3>文を直す</h3>その場で書き換える<br /><strong>→ PR</strong></div>
+            </div>
+          </div>
+          <aside class="notes">
+            その結果、遊ぶ画面が、そのまま開発の入口になりました。手札に無いことをしたければ、提案としてIssueに。おかしいと思ったら、気づきとして送ると、場面や手札の状態も付くので、AIが同じ場面を再現できます。文は、その場で直してPRにできます。エディタもターミナルも開きません。（時間があれば、ここで実物を見せる）
+          </aside>
+        </section>
+
+        <!-- 7. 落とし穴 -->
+        <section>
+          <span class="part p2">ところが</span>
+          <h2>久しぶりにPCでコードを読んだら、直したい所だらけ</h2>
+          <div class="grid g2">
+            <div class="card good">
+              <h3>スマホから見えていたもの</h3>
+              <ul>
+                <li>CI は緑</li>
+                <li>テストも通っている</li>
+                <li>遊んでも、ちゃんと動く</li>
               </ul>
-              <div class="key" style="font-size: 0.75em">見えれば、人間が判断できる</div>
             </div>
-            <div class="phones">
-              <figure class="phone"><img src="img/license.webp" alt="冒険者証" /></figure>
-              <figure class="phone"><img src="img/cave.webp" alt="洞窟の実地試験。傷の数が上に出る" /></figure>
+            <div class="card bad">
+              <h3>コードを読んで見えたもの</h3>
+              <ul>
+                <li>遊ぶ画面の関数の複雑度が <b>21</b>、ゲームの中核が <b>18</b></li>
+                <li>同じ型と表示が、3か所に書き写し</li>
+                <li><code>let</code> で書き換えながら進む処理</li>
+              </ul>
             </div>
           </div>
+          <div class="key amber">遊んで分かるのは「動くこと」だけ。「直しやすいこと」は見えない</div>
           <aside class="notes">
-            Boardで詰まった状態の見えなさは、冒険者証や傷の表示、Issueに添える状態で潰しました。見えれば、人間が判断できます。
+            いい話で終わりたかったのですが、久しぶりにPCの前に座ってコードを読んだら、直したい所だらけでした。CIは緑、テストも通る、遊んでも動く。でも中を見ると、遊ぶ画面の関数の複雑度は21。同じ型が3か所に書き写されていました。スマホで遊んで分かるのは、動くことだけです。直しやすいかどうかは、見えていませんでした。
           </aside>
         </section>
 
-        <!-- 12. 重くしない歯止め -->
+        <!-- 8. 検査にする -->
         <section>
-          <span class="part p3">第三部 ・ CarTaGraphEvol</span>
-          <h2>体制を重くしない歯止め</h2>
-          <div class="grid g4 stats">
-            <div class="stat"><b>109<small>／150行</small></b>進め方の文書は2つだけ。合わせて150行以内をテストが見張る</div>
-            <div class="stat"><b>17<small>個</small></b>シナリオの検査のルール。どれも、きっかけの Issue 番号を持つ</div>
-            <div class="stat"><b>3<small>個</small></b>oxlint の専用ルール（層の向き・package の境界・リポジトリ名の直書き）</div>
-            <div class="stat"><b>不採用</b>も残す。ゲームエンジンへは移らない（作り直すものが多い）</div>
-          </div>
-          <div class="checks">
-            <span class="ok">✓ npm run check 通過</span><span class="ok">✓ テスト 152 件</span><span class="ok">✓ シナリオ検査 問題なし</span>
-            <small>2026-12-09 時点</small>
-          </div>
-          <div class="key">守ることは、文章ではなく検査にする。出番の無いルールは消す</div>
+          <span class="part">体制の進化</span>
+          <h2>読んで気づいたことも、体制に足す</h2>
+          <table class="history">
+            <thead>
+              <tr><th>人間が気づいた</th><th>次から機械が止める</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>関数が複雑すぎる</td><td>循環的複雑度は <strong>10 まで</strong> <small>#79</small></td></tr>
+              <tr><td>同じコードの書き写し</td><td><strong>jscpd</strong> と、自前の lint ルール <small>#82 #83</small></td></tr>
+              <tr><td><code>useEffect</code> の中での読み込み</td><td>自前の <strong>lint ルール</strong> <small>#78</small></td></tr>
+              <tr><td>1つのディレクトリにファイルが多すぎる</td><td><strong>10 ファイルまで</strong>をテストが見張る <small>#78 #89</small></td></tr>
+            </tbody>
+          </table>
+          <div class="key">ルールの文書は増やさず、検査を増やす。<br />スマホに戻っても、AI はこの検査の中で書く</div>
           <aside class="notes">
-            重くしない歯止めもあります。進め方の文書は合わせて150行以内をテストが見張り、守ることは、きっかけのIssue番号つきの検査にしています。テスト152件、チェックはすべて通っています。
+            そこで、直してもらうだけでなく、気づいたことを検査にしました。複雑度は10まで。書き写しは機械が見つける。1つのディレクトリは10ファイルまで。大事なのは、ルールの文書は増やしていないことです。検査にしておけば、私がスマホに戻っても、AIはこの検査の中でコードを書きます。PCの前に座れた数時間が、次のスマホ開発の土台になります。
           </aside>
         </section>
 
-        <!-- 13. まとめ -->
+        <!-- 9. まとめ -->
         <section>
           <span class="part common">まとめ</span>
-          <h2>AIに開発体制を進化させる ＝ 人間を置き換えることではない</h2>
+          <h2>体制は、人間が困ったぶんだけ進化させる</h2>
           <div class="three">
-            <div><span class="who">人間が</span>割り</div>
+            <div><span class="who">人間が</span>困る・気づく</div>
             <div class="arrow">→</div>
-            <div class="ai"><span class="who">AIが</span>作り</div>
+            <div class="ai"><span class="who">AIが</span>仕組みにする</div>
             <div class="arrow">→</div>
-            <div><span class="who">人間が</span>判断する</div>
+            <div><span class="who">人間が</span>使って確かめる</div>
           </div>
-          <div class="grid g3">
-            <div class="card good"><span class="tag">実務</span><h3>スクラムにアジャイル感が戻った</h3></div>
-            <div class="card good"><span class="tag">個人開発</span><h3>遊べるものが完成した</h3></div>
-            <div class="card good"><span class="tag">CarTaGraphEvol</span><h3>4日で、遊べるシナリオ3本</h3></div>
-          </div>
-          <div class="key amber">次の一歩：誰かに遊んでもらい、提案が1周するかを見る</div>
-          <p style="font-size: 0.5em; margin-top: 0.6em" class="muted">
-            <a href="https://hibohiboo.github.io/CarTaGraphEvol/">hibohiboo.github.io/CarTaGraphEvol</a> ／
-            <a href="https://github.com/hibohiboo/CarTaGraphEvol">github.com/hibohiboo/CarTaGraphEvol</a> ／ ありがとうございました
+          <ul class="closing">
+            <li><strong>ふだんはスマホ</strong>：遊んで、注文して、マージする</li>
+            <li><strong>たまにPC</strong>：コードを読んで、気づきを検査に変える</li>
+            <li>次は、自分以外の人に遊んでもらう</li>
+          </ul>
+          <p class="links">
+            遊ぶ：<a href="https://hibohiboo.github.io/CarTaGraphEvol/">hibohiboo.github.io/CarTaGraphEvol</a><br />
+            コード：<a href="https://github.com/hibohiboo/CarTaGraphEvol">github.com/hibohiboo/CarTaGraphEvol</a>
           </p>
           <aside class="notes">
-            まとめです。AIに開発体制を進化させるとは、人間を置き換えることではありません。人間が割り、AIが作り、人間が判断する。その順番に変えることで、実務ではスクラムにアジャイル感が戻り、個人開発では遊べるものができました。次は、誰かに遊んでもらい、提案が1周するかを見ます。ありがとうございました。
+            まとめです。体制は、先に立派に作るのではなく、人間が困ったぶんだけ進化させる。ふだんはスマホで遊んで、注文して、マージする。たまにPCでコードを読んで、気づきを検査に変える。この組み合わせで、PCの前に座れなくても開発を続けられています。スマホですぐ遊べるので、よかったら触って、提案をください。ありがとうございました。
           </aside>
         </section>
       </div>
