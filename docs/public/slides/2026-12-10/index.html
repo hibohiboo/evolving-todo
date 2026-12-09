@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIに開発体制を進化させる</title>
+    <!--
+      2本目のLT（2026-12-10、5分枠・8枚）。1本目（../）の続き。
+      図の配置を細かく決めたいので、1本目と違い本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約4分。
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+    <style>
+      :root {
+        --r-main-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+        --r-heading-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+        --r-main-font-size: 30px;
+        --r-heading-text-transform: none;
+        --r-heading-font-weight: 700;
+        --r-heading-color: #1f2328;
+        --r-main-color: #1f2328;
+        --r-link-color: #0b6e4f;
+        --r-link-color-hover: #0d8a63;
+        --green: #0b6e4f;
+        --green-bg: #e7f4ee;
+        --amber: #9a5b00;
+        --amber-bg: #fdf3e1;
+        --gray: #656d76;
+        --line: #d0d7de;
+        --card: #f6f8fa;
+      }
+      .reveal .slides { text-align: left; }
+      .reveal .slides > section { box-sizing: border-box; padding: 0 56px; }
+      .reveal h1 { font-size: 2.1em; line-height: 1.2; }
+      .reveal h2 { font-size: 1.3em; line-height: 1.3; margin-bottom: 0.7em; }
+      .reveal p { margin: 0.4em 0; }
+      .reveal ul { display: block; margin-left: 1.1em; }
+      .reveal li { margin: 0.25em 0; }
+      .reveal small, .muted { color: var(--gray); }
+      .reveal strong { color: var(--green); }
+      .reveal a { text-decoration: underline; text-underline-offset: 3px; }
+
+      /* 部の見出し（第一部・第二部…） */
+      .part {
+        display: inline-block;
+        font-size: 0.5em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.2em 0.8em;
+        border-radius: 999px;
+        margin-bottom: 0.6em;
+        color: var(--green);
+        background: var(--green-bg);
+      }
+      .part.p2 { color: var(--amber); background: var(--amber-bg); }
+      .part.common { color: #fff; background: var(--green); }
+
+      /* 1枚の結論を下に置く帯 */
+      .key {
+        margin-top: 0.9em;
+        padding: 0.45em 0.8em;
+        border-left: 8px solid var(--green);
+        background: var(--green-bg);
+        font-weight: 700;
+        font-size: 0.95em;
+      }
+      .key.amber { border-color: var(--amber); background: var(--amber-bg); }
+
+      .grid { display: grid; gap: 0.55em; }
+      .g2 { grid-template-columns: 1fr 1fr; }
+      .g3 { grid-template-columns: repeat(3, 1fr); }
+      .g4 { grid-template-columns: repeat(4, 1fr); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.55em 0.7em;
+        font-size: 0.72em;
+        line-height: 1.45;
+      }
+      .card h3 { font-size: 1.1em; margin: 0 0 0.35em; color: #1f2328; }
+      .card.good { border-color: var(--green); background: #fff; }
+      .card.bad { border-color: #cf222e; background: #fff; }
+      .card .tag { font-size: 0.8em; font-weight: 700; color: var(--gray); }
+      .card ul { margin: 0 0 0 1em; }
+
+      /* 横に流れる手順 */
+      .flow { display: flex; align-items: stretch; gap: 0.3em; font-size: 0.66em; }
+      .flow .step {
+        flex: 1;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 0.45em 0.5em;
+        text-align: center;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .flow .step.human { border-color: #1f2328; font-weight: 700; }
+      .flow .step.ai { border-color: var(--green); background: var(--green-bg); }
+      .flow .arrow { align-self: center; color: var(--gray); font-weight: 700; }
+      .flow-label { font-size: 0.55em; font-weight: 700; color: var(--gray); margin: 0.7em 0 0.25em; }
+      .heavy .step { height: 3.6em; }
+      .legend { font-size: 0.5em; color: var(--gray); margin-top: 0.4em; }
+      .legend b { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; vertical-align: -0.1em; margin: 0 0.2em 0 0.8em; }
+
+      /* 表紙 */
+      .title-slide h1 { margin-bottom: 0.4em; }
+      .title-slide .lead { font-size: 0.95em; line-height: 1.6; }
+      .title-slide .meta { margin-top: 1.6em; font-size: 0.55em; color: var(--gray); }
+
+      /* まとめの3段 */
+      .three {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+        font-size: 1.15em;
+        font-weight: 800;
+        margin: 0.6em 0 0.8em;
+      }
+      .three .who { font-size: 0.45em; font-weight: 700; display: block; color: var(--gray); }
+      .three > div {
+        flex: 1;
+        text-align: center;
+        padding: 0.5em 0.2em;
+        border-radius: 14px;
+        border: 3px solid #1f2328;
+      }
+      .three > div.ai { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+      .three .arrow { flex: 0; border: none; color: var(--gray); }
+
+      /* 番号つきの学び */
+      .num {
+        display: inline-flex;
+        width: 1.6em;
+        height: 1.6em;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        margin-right: 0.3em;
+      }
+      .rows { font-size: 0.85em; }
+      .rows dt { font-weight: 700; margin-top: 0.3em; }
+      .rows dd { margin: 0 0 0.2em 1.9em; }
+      .rows dd small { font-size: 0.78em; }
+
+      /* 最後のスライドの進化ループ */
+      .loop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em; font-size: 0.95em; margin-top: 0.2em; }
+      .loop span.s { background: #fff; border: 1px solid var(--green); border-radius: 6px; padding: 0.05em 0.4em; }
+      .loop span.a { color: var(--gray); }
+      .checks { font-size: 0.6em; margin-top: 0.6em; display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center; }
+      .checks .ok { background: var(--green-bg); color: var(--green); border-radius: 999px; padding: 0.1em 0.8em; font-weight: 700; }
+
+      .back {
+        position: fixed;
+        left: 12px;
+        bottom: 10px;
+        font: 14px system-ui, sans-serif;
+        color: #0b6e4f;
+        z-index: 30;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="../../">← サイトへ戻る</a>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1. タイトル／結論 -->
+        <section class="title-slide">
+          <h1>AIに開発体制を<br />進化させる</h1>
+          <p class="lead">
+            実務でも個人開発でも、止まった理由は似ていた。<br />
+            速くなったのは、<span class="muted">AIに全部任せたから</span>ではなく、<br />
+            <strong>検証できる単位に切って、人間が判断に残る形</strong>へ変えたから。
+          </p>
+          <p class="meta">2026-12-10 LT ／ 前回「<a href="../">AIと開発体制ごと進化させる</a>」の続き</p>
+          <aside class="notes">
+            AIに開発体制を進化させる、という話です。先に結論です。実務でも個人開発でも、止まった理由は似ていました。速くなったのは、AIに全部任せたからではなく、検証できる単位に切って、人間が判断に残る形へ変えたからです。
+          </aside>
+        </section>
+
+        <!-- 2. 実務：課題 -->
+        <section>
+          <span class="part">第一部 ・ 実務</span>
+          <h2>PBI単位では、確認で読む量が膨らんでいた</h2>
+          <p class="flow-label">これまで：PBI をまるごと</p>
+          <div class="flow heavy">
+            <div class="step ai">設計<br />（PBI全体）</div>
+            <div class="arrow">→</div>
+            <div class="step human">チェック<br />（全部読む）</div>
+            <div class="arrow">→</div>
+            <div class="step ai">実装<br />（PBI全体）</div>
+          </div>
+          <div class="grid g2" style="margin-top: 0.8em">
+            <div class="card good"><h3>手戻り … 少なかった</h3>先に固めているので、ひっくり返ることは少ない</div>
+            <div class="card bad"><h3>確認 … 読む量が多すぎた</h3>1回のチェックで読む設計と差分が大きく、そこで詰まる</div>
+          </div>
+          <div class="key amber">スクラムなのに、アジャイル感がない</div>
+          <aside class="notes">
+            第一部、実務です。PBI単位で、先に設計、チェック、実装と回していました。課題は手戻りではありません。手戻りはむしろ少なかった。問題は、確認のために読む量が膨らんで、スピードが出なかったことです。スクラムなのに、アジャイル感がありませんでした。
+          </aside>
+        </section>
+
+        <!-- 3. 実務：変えたこと -->
+        <section>
+          <span class="part">第一部 ・ 実務</span>
+          <h2>タスクを先に切り、小さく進めて速く直す</h2>
+          <p class="flow-label">いま：人間が先にタスクへ割る</p>
+          <div class="flow">
+            <div class="step human">人間が<br />PBIをタスクに割る</div>
+            <div class="arrow">→</div>
+            <div class="step ai">タスクごとに<br />実装＋設計書</div>
+            <div class="arrow">→</div>
+            <div class="step human">小さく<br />確認</div>
+            <div class="arrow">→</div>
+            <div class="step ai">ずれたら<br />すぐ直す</div>
+          </div>
+          <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間 <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI</p>
+          <ul style="font-size: 0.72em; margin-top: 0.5em">
+            <li>設計書は<strong>事前の承認文書ではなく、実装と一緒に育つ記録</strong></li>
+            <li>確認する単位が小さくなり、読む量が分散した</li>
+            <li>手戻りは出る。でも AI の修正が速いので取り返せる<br /><small>前回の「楽観ロック」と同じ：先に固める（悲観ロック）から、ぶつかったら直すへ</small></li>
+            <li>Opus にしてから手戻りが大きく減った<small>（実感。測ってはいない）</small></li>
+          </ul>
+          <div class="key">設計を先に固めるのではなく、タスクを先に切る</div>
+          <aside class="notes">
+            そこで、先に人間がPBIをタスクに割り、各タスクで実装と設計書をまとめてAIに作らせました。設計書は事前の承認文書ではなく、実装と一緒に育つ記録です。確認の単位が小さくなり、読む量が分散しました。手戻りは出ますが、AIの修正が速いので取り返せます。前回の楽観ロックと同じ考え方です。Opusで手戻りが大きく減った実感もあります。設計を先に固めるのではなく、タスクを先に切る、です。
+          </aside>
+        </section>
+
+        <!-- 4. 個人開発：迷走 -->
+        <section>
+          <span class="part p2">第二部 ・ 個人開発</span>
+          <h2>体制は回っても、作るものは定まらなかった</h2>
+          <div class="grid g4">
+            <div class="card">
+              <span class="tag">CarTaGraphFantasy</span>
+              <h3>育ちすぎた</h3>
+              仕様・Web・API・プロセスまで育ったが、大きくなって目的が曖昧に
+            </div>
+            <div class="card">
+              <span class="tag">evolving-todo</span>
+              <h3>体制だけ抜き出した</h3>
+              開発体制そのものを小さなサンプルに。前回のLT
+            </div>
+            <div class="card">
+              <span class="tag">CarTaGraphAdventure</span>
+              <h3>小さく始めた</h3>
+              …が、挫折
+            </div>
+            <div class="card">
+              <span class="tag">CarTaGraphBoard</span>
+              <h3>遊びから先に</h3>
+              体験を先に作ろうとしたが、状態が見えずに詰まった
+            </div>
+          </div>
+          <div class="key amber">体制が回ること ≠ 作るものが定まること</div>
+          <aside class="notes">
+            第二部、個人開発です。Fantasyは育ちすぎて目的が曖昧になり、体制だけを抜き出したのが前回のevolving-todo。小さく始めたAdventureは挫折し、遊びから作ったBoardは状態が見えず詰まりました。体制が回ることと、作るものが定まることは別でした。
+          </aside>
+        </section>
+
+        <!-- 5. 個人開発：藍子のゲームブック -->
+        <section>
+          <span class="part p2">第二部 ・ 個人開発</span>
+          <h2>藍子のゲームブックは、遊べる2本が完成した</h2>
+          <div class="grid g2">
+            <div class="card">
+              <h3>進め方</h3>
+              <ul>
+                <li>AI の粗い出力に、フィードバックを返す</li>
+                <li>コード品質は最低限。遊べる形を優先</li>
+              </ul>
+            </div>
+            <div class="card good">
+              <h3>完成条件が具体的だった</h3>
+              <p style="font-size: 1.25em; font-weight: 800; margin: 0.2em 0">「遊べる」「藍子らしい」</p>
+              <span class="muted">遊べば、合っているか確かめられる</span>
+            </div>
+          </div>
+          <p style="font-size: 0.68em; margin-top: 0.8em">
+            できたもの：「辺境ギルドの冒険者（陽だまりの章）」「ゆるふわソロキャンアイランド」<br />
+            <small>ブラウザで無料・登録不要 ― <a href="https://hibohiboo.github.io/aiko/">hibohiboo.github.io/aiko</a></small>
+          </p>
+          <div class="key">検証できる完成形が、近くにあった</div>
+          <aside class="notes">
+            一方、藍子のゲームブックは、粗い出力にフィードバックを返し、コード品質より遊べる形を優先して、2本完成しました。完成条件が「遊べる」「藍子らしい」と具体的で、確かめられたからです。
+          </aside>
+        </section>
+
+        <!-- 6. 共通の学び -->
+        <section>
+          <span class="part common">共通の学び</span>
+          <h2>実務でも個人開発でも、効いたのは同じだった</h2>
+          <dl class="rows">
+            <dt><span class="num">1</span>人間が先に割る</dt>
+            <dd><small>目的と境界は人間が決める ― 実務：PBIをタスクに ／ 個人：完成条件を「遊べる」に</small></dd>
+            <dt><span class="num">2</span>実装と記録を合わせる</dt>
+            <dd><small>設計書・状態・ログを後回しにしない ― 見えないと、確かめられない</small></dd>
+            <dt><span class="num">3</span>小さく確認する</dt>
+            <dd><small>検証できる単位で見る ― 実務：タスクごと ／ 個人：遊んで確かめる</small></dd>
+          </dl>
+          <div class="key">手戻りゼロのために先に固めるより、<br />手戻りしても速く直せる形のほうが進む場面がある</div>
+          <aside class="notes">
+            効いたのは同じでした。人間が先に割る。実装と記録を合わせる。小さく確認する。プロセスを足すのは、検証のループが短くなるときだけです。手戻りゼロのために固めるより、速く直せる形のほうが進む場面があります。
+          </aside>
+        </section>
+
+        <!-- 7. まとめ -->
+        <section>
+          <span class="part common">まとめ</span>
+          <h2>AIに開発体制を進化させる ＝ 人間を置き換えることではない</h2>
+          <div class="three">
+            <div><span class="who">人間が</span>割り</div>
+            <div class="arrow">→</div>
+            <div class="ai"><span class="who">AIが</span>作り</div>
+            <div class="arrow">→</div>
+            <div><span class="who">人間が</span>判断する</div>
+          </div>
+          <div class="grid g2">
+            <div class="card good"><span class="tag">実務</span><h3>スクラムにアジャイル感が戻った</h3></div>
+            <div class="card good"><span class="tag">個人開発</span><h3>遊べるものが完成した</h3></div>
+          </div>
+          <aside class="notes">
+            AIに開発体制を進化させるとは、人間を置き換えることではありません。人間が割り、AIが作り、人間が判断する。その順番に変えることで、実務ではスクラムにアジャイル感が戻り、個人開発では遊べるものが完成しました。
+          </aside>
+        </section>
+
+        <!-- 8. その日のうちに -->
+        <section>
+          <span class="part common">そして、その日のうちに</span>
+          <h2>学びを入れて、CarTaGraphEvol を作った</h2>
+          <p style="font-size: 0.6em; margin-top: -0.6em" class="muted">遊んだ人の提案でシナリオが進化していくゲームブック（非同期TRPG）</p>
+          <div class="grid g2">
+            <div class="card">
+              <h3><span class="num" style="font-size: 0.7em">1</span>小さく始める</h3>
+              前作を丸ごと持ち込まない。シナリオ「冒険者試験」1本・5場面から。札・生まれ・得意で応答が変わる
+            </div>
+            <div class="card good">
+              <h3>進化ループが本体</h3>
+              <div class="loop">
+                <span class="s">遊ぶ</span><span class="a">→</span><span class="s">白紙の札で提案</span><span class="a">→</span><span class="s">Issue</span><span class="a">→</span><span class="s">場面に取り込む</span>
+              </div>
+              <small>提案一覧で反映済み／見送りが見える。場面の文を直して PR にもできる</small>
+            </div>
+            <div class="card">
+              <h3><span class="num" style="font-size: 0.7em">2</span>状態が見える</h3>
+              直前の結果・その場面で使った札・結末に残る足跡・提案の出どころ（Issue 番号）
+            </div>
+            <div class="card">
+              <h3><span class="num" style="font-size: 0.7em">3</span>重くしない歯止め</h3>
+              進め方の文書量をテストで見張る。守ることは文章ではなく検査にする
+            </div>
+          </div>
+          <div class="checks">
+            <span class="ok">✓ チェック一式 通過</span><span class="ok">✓ テスト 63 件</span><span class="ok">✓ シナリオ検査</span>
+            <span><strong>次：</strong>誰かに遊んでもらい、提案が1周するかを見る</span>
+          </div>
+          <p style="font-size: 0.5em; margin-top: 0.5em" class="muted">
+            <a href="https://hibohiboo.github.io/CarTaGraphEvol/">hibohiboo.github.io/CarTaGraphEvol</a> ／ ありがとうございました
+          </p>
+          <aside class="notes">
+            最後に、この学びを入れて、その日のうちに作ったCarTaGraphEvolです。遊んだ人の提案でシナリオが進化するゲームブックです。前作を丸ごと持ち込まず、「冒険者試験」1本、5場面から始めました。札や生まれ、得意で応答が変わります。本体は進化ループです。遊んで、白紙の札で提案するとIssueになり、場面の応答として取り込まれます。反映済みか見送りかも見えます。状態も見えます。直前の結果、使った札、結末に残る足跡、提案の出どころです。重くしない歯止めとして、進め方の文書量をテストで見張っています。テスト63件を含め、チェックは通っています。次は、誰かに遊んでもらい、提案が1周するかを見ます。ありがとうございました。
+
+            【時間が押したとき】最後に、その日のうちに作ったCarTaGraphEvolです。小さく1本・5場面から始め、遊ぶ→提案→Issue→取り込みのループが本体で、状態も見えます。重くしない歯止めも検査で守っています。次は誰かに遊んでもらい、提案が1周するかを見る段階です。
+          </aside>
+        </section>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        width: 1280,
+        height: 720,
+        margin: 0.06,
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>

@@ -27,7 +27,17 @@ export default defineConfig({
       { text: 'タイムライン', link: '/process/timeline' },
       { text: 'アプリ', link: '/app/', target: '_self' },
       { text: 'API', link: '/api-docs/', target: '_self' },
-      { text: 'スライド', link: '/slides/', target: '_self' },
+      {
+        text: 'スライド',
+        items: [
+          { text: '体制ごと進化させる（2026-10）', link: '/slides/', target: '_self' },
+          {
+            text: 'AIに開発体制を進化させる（2026-12-10）',
+            link: '/slides/2026-12-10/',
+            target: '_self',
+          },
+        ],
+      },
     ],
 
     // ページを足したら、ここにも足す（メニューから辿れなくならないように）
