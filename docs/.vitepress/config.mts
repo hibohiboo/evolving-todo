@@ -7,7 +7,8 @@ export default defineConfig({
   description: 'ダッシュボードと「体制の進化」を組み込んだ TODO アプリのサンプル',
   lang: 'ja-JP',
   // docs/plans/ は作業単位のプランドキュメント（コードのパス等を多く含む）で、公開サイトには載せない
-  srcExclude: ['plans/**'],
+  // public/ の Markdown（スライドの本文）はそのまま配るもので、サイトのページにはしない
+  srcExclude: ['plans/**', 'public/**'],
   markdown: { anchor: { slugify: githubSlug } },
   // アプリ・API ドキュメント・テストレポートはビルド後に dist へ書き、スライドは public/ の静的な HTML なので、
   // VitePress のリンク検査からは外す
