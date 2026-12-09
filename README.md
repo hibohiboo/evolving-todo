@@ -8,6 +8,7 @@
 - API ドキュメント：https://hibohiboo.github.io/evolving-todo/api-docs/
 - テストレポート：https://hibohiboo.github.io/evolving-todo/architecture/test-report
 - 紹介のスライド（reveal.js）：https://hibohiboo.github.io/evolving-todo/slides/
+- 2本目のスライド「AIに開発体制を進化させる」（2026-12-10 LT）：https://hibohiboo.github.io/evolving-todo/slides/2026-12-10/
 
 ## 何を見せるサンプルか
 
