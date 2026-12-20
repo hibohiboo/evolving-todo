@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AIに開発体制を進化させる（2026-12-21）</title>
     <!--
-      自社向けLT（2026-12-21、5〜10分枠・11枚）。2026-12-10 版（../2026-12-10/）を、前回を知らない聴衆向けに直したもの。
+      自社向けLT（2026-12-21、5〜10分枠・12枚）。2026-12-10 版（../2026-12-10/）を、前回を知らない聴衆向けに直したもの。
       本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約5分。
       どのスライドも 1280×720 の枠に収まるよう、見出しは固定の大きさ（34px）にしている。
     -->
@@ -178,6 +178,11 @@
       .reveal table.history.big { font-size: 0.85em; }
       .reveal table.history.big small { font-size: 0.72em; }
 
+      /* 事情を大きく見せる */
+      .statement { font-size: 1.15em; line-height: 1.6; margin: 0.4em 0 0.2em; }
+      .statement p { margin: 0 0 0.5em; }
+      .statement .muted { font-size: 0.75em; }
+
       /* 体制の中身を並べる札 */
       .chips { display: flex; flex-wrap: wrap; gap: 0.4em; font-size: 0.68em; }
       .chips span {
@@ -237,7 +242,7 @@
             </div>
           </div>
           <aside class="notes">
-            AIに開発体制を進化させる、という話をします。個人で、スマホで遊ぶゲームブックを作っています。CarTaGraphEvolといいます。右の画面がそれです。最近、育児でPCの前に座れません。それでも開発を続けたくて、スマホだけで回る開発体制に、AIと作り替えました。
+            AIに開発体制を進化させる、という話をします。個人で、スマホで遊ぶゲームブックを作っています。CarTaGraphEvolといいます。右の画面がそれです。いまは、スマホだけで回る開発体制で、AIと一緒に育てています。
           </aside>
         </section>
 
@@ -291,7 +296,21 @@
           </aside>
         </section>
 
-        <!-- 3. スマホで困ること -->
+        <!-- 4. 事情 -->
+        <section>
+          <span class="part p2">もうひとつの事情</span>
+          <h2>PCの前に、座っていられなくなった</h2>
+          <div class="statement">
+            <p>もうすぐ1歳の子ども。<br />そばにいないと、泣いてしまう</p>
+            <p class="muted">手元にあるのは、スマホだけ</p>
+          </div>
+          <div class="key">だから、スマホだけで進められる形に作り直した</div>
+          <aside class="notes">
+            もうひとつ事情がありました。もうすぐ1歳になる子どもがいて、そばにいないと泣いてしまいます。PCの前に長く座っていられません。手元にあるのはスマホだけです。そこで、体制を持ち込まずに、スマホだけで進められる形に作り直すことにしました。
+          </aside>
+        </section>
+
+        <!-- 5. スマホで困ること -->
         <section>
           <span class="part">作り直し ・ CarTaGraphEvol</span>
           <table class="history big">
@@ -306,7 +325,7 @@
             </tbody>
           </table>
           <aside class="notes">
-            そこで、体制は持ち込まずに作り直しました。それがCarTaGraphEvolです。解くのは、スマホで困ることだけです。手元で動かせないので、PRごとにプレビューのURLを出す。見た目はCIがスクリーンショットで比べる。時間が細切れなので、途中の状態はAIにIssueへ書いてもらう。長い文書は読めないので、進め方は109行。150行を超えるとテストが落ちます。
+            そうして作り直したのが、CarTaGraphEvolです。前の体制は持ち込まず、PCが無くて困ることだけを、1つずつ別の方法に置き換えました。手元で動かせないので、PRごとにプレビューのURLを出す。見た目はCIがスクリーンショットで比べる。時間が細切れなので、途中の状態はAIにIssueへ書いてもらう。長い文書は読めないので、進め方は109行。150行を超えるとテストが落ちます。
           </aside>
         </section>
 
