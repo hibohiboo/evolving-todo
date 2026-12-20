@@ -199,6 +199,7 @@
       .recent .card { font-size: 0.8em; padding: 0.8em 1em; }
       .recent .card h3 { font-size: 1.15em; margin-bottom: 0.5em; }
       .recent .card li { margin: 0.35em 0; }
+      .reveal .small-line { font-size: 0.62em; margin-top: 0.8em; }
 
       .reveal ul.closing { font-size: 0.82em; margin-top: 0; }
       .reveal .last { font-size: 0.72em; color: var(--gray); margin-top: 0.6em; }
@@ -273,7 +274,7 @@
         <!-- 3. その結果 -->
         <section>
           <span class="part p2">その結果</span>
-          <h2>体制は立派に育った。ゲームは進まなかった</h2>
+          <h2>体制ばかり育って、肝心のゲームが育たなかった</h2>
           <table class="history">
             <thead>
               <tr><th>リポジトリ</th><th>進め方の文書</th><th>どうなったか</th></tr>
@@ -286,7 +287,7 @@
           </table>
           <div class="key amber">Adventure のゲームの仕様は約100行。進め方の文書のほうが10倍あった</div>
           <aside class="notes">
-            その結果、体制は立派に育ちましたが、ゲームは進みませんでした。何度か作り直しても、増えていったのはゲームではなく進め方の文書でした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
+            その結果、体制ばかり育って、肝心のゲームが育ちませんでした。何度か作り直しても、増えていったのはゲームではなく進め方の文書でした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
           </aside>
         </section>
 
@@ -323,35 +324,37 @@
             <div class="step human">スマホで遊んで<br />マージ</div>
           </div>
           <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間（スマホ） <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI・機械</p>
-          <div class="grid g3 stats">
-            <div class="stat"><b>91<small>本</small></b>12/6 に始めて、マージした PR<br /><small>2026-12-20 時点</small></div>
-            <div class="stat"><b>5<small>本</small></b>遊べるシナリオ</div>
-            <div class="stat"><b>朝 7:35</b>12/9 は、2分足らずで<br />3本続けてマージ</div>
-          </div>
-          <div class="key">PCの前の1時間ではなく、スマホの数分で1歩進む</div>
+          <div class="key">PCを開かずに、スマホだけで完結して進められる</div>
           <aside class="notes">
-            1回の作業はこうです。人間は、スマホで遊んで、気になったことをIssueに注文します。AIが1つのIssueにつき1つのPRを作り、CIがチェックしてプレビューを出す。人間はそれを遊んで、よければマージします。12月6日に始めて、マージしたPRは昨日の時点で91本。遊べるシナリオは5本になりました。12月9日の朝は、7時35分から続けて3本マージしていました。PCの前の1時間ではなく、スマホの数分で1歩進みます。
+            1回の作業はこうです。人間は、スマホで遊んで、気になったことをIssueに注文します。AIが1つのIssueにつき1つのPRを作り、CIがチェックしてプレビューを出す。人間はそれを遊んで、よければマージします。PCを開かずに、スマホだけで完結して進められます。（聞かれたら：朝の数分で、続けて3本マージした日もある）
           </aside>
         </section>
 
         <!-- 5. 体制の進化 -->
         <section>
           <span class="part">体制の進化</span>
-          <h2>困るたびに注文すると、体制のほうが変わる</h2>
+          <h2>困ったら、仕組みで解決する</h2>
           <table class="history">
             <thead>
               <tr><th></th><th>スマホで困った</th><th>AI が体制に足した</th></tr>
             </thead>
             <tbody>
-              <tr><td>12/6<br /><small>#29</small></td><td>「ちょっと会話直したいくらいなら、自分でその場でやりたい」</td><td>遊ぶ画面で文を直して、<strong>そのまま PR にするボタン</strong></td></tr>
-              <tr><td>12/6〜7<br /><small>#31 #34</small></td><td>使ってみたら、入力欄がキーボードに隠れる</td><td>報告して、直してもらう（2回）</td></tr>
-              <tr><td>12/8<br /><small>#46</small></td><td>マージしないと、スマホで確かめられない</td><td><strong>PR ごとのプレビュー</strong></td></tr>
-              <tr><td>12/8<br /><small>#58</small></td><td>スクショを撮ってチャットに貼るのが手間</td><td>場面の状態ごと送る<strong>「気づき」ボタン</strong></td></tr>
+              <tr><td>12/6<br /><small><a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/29">#29</a></small></td><td>「ちょっと会話直したいくらいなら、自分でその場でやりたい」</td><td>遊ぶ画面で文を直して、<strong>そのまま PR にするボタン</strong></td></tr>
+              <tr><td>12/6〜7<br /><small><a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/31">#31</a> <a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/34">#34</a></small></td><td>使ってみたら、入力欄がキーボードに隠れる</td><td>報告して、直してもらう（2回）</td></tr>
+              <tr><td>12/8<br /><small><a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/46">#46</a></small></td><td>マージしないと、スマホで確かめられない</td><td><strong>PR ごとのプレビュー</strong></td></tr>
+              <tr><td>12/8<br /><small><a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/58">#58</a></small></td><td>スクショを撮ってチャットに貼るのが手間</td><td>場面の状態ごと送る<strong>「気づき」ボタン</strong></td></tr>
             </tbody>
           </table>
           <div class="key">先に体制を設計しない。困ってから、1つずつ足す</div>
+          <p class="links">
+            実例（CarTaGraphEvol の Issue）：
+            <a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/29">#29 文を直して PR に</a> ／
+            <a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/46">#46 PR ごとのプレビュー</a> ／
+            <a href="https://github.com/hibohiboo/CarTaGraphEvol/issues/58">#58 状態ごと送る気づき</a>
+          </p>
           <aside class="notes">
-            ここが今日の本題です。この体制は、最初から設計したものではありません。会話文くらい自分でその場で直したい、と注文したら、遊ぶ画面からPRを作るボタンができました。使ってみると入力欄がキーボードに隠れたので、それも直してもらう。マージ前に確かめたいと言えば、プレビューができる。スクショを貼るのが手間だと言えば、状態ごと送るボタンができる。困ってから、1つずつ足しています。
+            （必要なら、下のリンクから Issue を開いて、スマホで書いた注文の文面を見せる）
+            ここが今日の本題です。困ったら、注意ではなく仕組みで解決します。この体制は、最初から設計したものではありません。会話文くらい自分でその場で直したい、と注文したら、遊ぶ画面からPRを作るボタンができました。使ってみると入力欄がキーボードに隠れたので、それも直してもらう。マージ前に確かめたいと言えば、プレビューができる。スクショを貼るのが手間だと言えば、状態ごと送るボタンができる。困ってから、1つずつ足しています。
           </aside>
         </section>
 
@@ -409,7 +412,7 @@
         <!-- 8. 検査にする -->
         <section>
           <span class="part">体制の進化</span>
-          <h2>読んで気づいたことも、体制に足す</h2>
+          <h2>注意ではなく検査で、AI の出力を安定させる</h2>
           <table class="history">
             <thead>
               <tr><th>人間が気づいた</th><th>次から機械が止める</th></tr>
@@ -421,54 +424,53 @@
               <tr><td>1つのディレクトリにファイルが多すぎる</td><td><strong>10 ファイルまで</strong>をテストが見張る <small>#78 #89</small></td></tr>
             </tbody>
           </table>
-          <div class="key">ルールの文書は増やさず、検査を増やす。<br />スマホに戻っても、AI はこの検査の中で書く</div>
+          <div class="key">ルールを読ませるだけでは、モデルや会話が変わると崩れる。<br />検査にすれば、スマホに戻っても AI はこの中で書く</div>
           <aside class="notes">
-            そこで、直してもらうだけでなく、気づいたことを検査にしました。複雑度は10まで。書き写しは機械が見つける。1つのディレクトリは10ファイルまで。大事なのは、ルールの文書は増やしていないことです。検査にしておけば、私がスマホに戻っても、AIはこの検査の中でコードを書きます。PCの前に座れた数時間が、次のスマホ開発の土台になります。
+            そこで、直してもらうだけでなく、気づいたことを検査にしました。複雑度は10まで。書き写しは機械が見つける。1つのディレクトリは10ファイルまで。ルールの文書に「気をつけて」と書くだけだと、モデルや会話が変わると守られなくなります。検査にしておけば、私がスマホに戻っても、AIはこの検査の中でコードを書くので、出力が安定します。PCの前に座れた数時間が、次のスマホ開発の土台になります。
           </aside>
         </section>
 
         <!-- 9. いま -->
         <section class="recent">
           <span class="part">いま</span>
-          <h2>この回し方のまま、ゲームも体制も育っている</h2>
-          <div class="grid g2">
-            <div class="card good">
-              <span class="tag">ゲーム ・ CarTaGraphEvol</span>
-              <h3>遊びの仕組みが増えた</h3>
-              <ul>
-                <li><strong>冒険者の切り替え</strong></li>
-                <li><strong>札を2枚配って選ぶ</strong>仕組み</li>
-              </ul>
-            </div>
-            <div class="card good">
-              <span class="tag">体制</span>
-              <h3>使い回せるものになった</h3>
-              <ul>
-                <li>1つのプロジェクト専用ではない</li>
-                <li><strong>ほかのプロジェクトにも持っていける</strong></li>
-              </ul>
-            </div>
+          <h2>今度は、ゲームのほうが育っている</h2>
+          <div class="card good">
+            <span class="tag">CarTaGraphEvol に最近増えたもの</span>
+            <ul>
+              <li><strong>冒険者の切り替え</strong></li>
+              <li><strong>札を2枚配って選ぶ</strong>仕組み</li>
+            </ul>
           </div>
-          <div class="key">スマホで注文してマージする回し方は変えずに、両方が進んでいる</div>
+          <p class="muted small-line">12/6 に始めて、マージした PR は 91本・遊べるシナリオは 5本（2026-12-20 時点）</p>
+          <div class="key">進め方の文書ではなく、ゲームが増えていく</div>
           <aside class="notes">
-            最近の様子です。同じ回し方のまま、ゲームには、冒険者を切り替える仕組みや、札を2枚配ってその中から選ぶ仕組みが増えました。体制のほうも、このゲーム専用ではなく、ほかのプロジェクトにも使い回せるものになりました。スマホで注文してマージする、という回し方は変えずに、ゲームも体制も進んでいます。
+            最近の様子です。同じ回し方のまま、ゲームには、冒険者を切り替える仕組みや、札を2枚配ってその中から選ぶ仕組みが増えました。12月6日に始めて、マージしたPRは91本、遊べるシナリオは5本です。以前と違って、増えていくのは進め方の文書ではなく、ゲームのほうになりました。
           </aside>
         </section>
 
         <!-- 10. まとめ -->
         <section>
           <span class="part common">まとめ</span>
-          <h2>体制は、人間が困ったぶんだけ進化させる</h2>
-          <div class="three">
-            <div><span class="who">人間が</span>困る・気づく</div>
-            <div class="arrow">→</div>
-            <div class="ai"><span class="who">AIが</span>仕組みにする</div>
-            <div class="arrow">→</div>
-            <div><span class="who">人間が</span>使って確かめる</div>
+          <h2>人間の確認は最小に。楽観ロックで進む</h2>
+          <div class="grid g2">
+            <div class="card good">
+              <h3>人間に負荷をかけない</h3>
+              <ul>
+                <li>AI の大量の出力を、人間に読ませない</li>
+                <li>人間がやるのは、<strong>遊んで・マージする</strong>だけ</li>
+                <li>守らせたいことは、人間の目ではなく<strong>検査</strong>で止める</li>
+              </ul>
+            </div>
+            <div class="card good">
+              <h3>慎重に進めさせすぎない</h3>
+              <ul>
+                <li>楽観ロック：先に全部は防がず、<strong>ぶつかったら直す</strong></li>
+                <li>プレビュー・CI があるので、<strong>壊れても気づいて戻せる</strong></li>
+                <li>仕組みは、困ってから足す</li>
+              </ul>
+            </div>
           </div>
           <ul class="closing">
-            <li><strong>ふだんはスマホ</strong>：遊んで、注文して、マージする</li>
-            <li><strong>たまにPC</strong>：コードを読んで、気づきを検査に変える</li>
             <li>次は、自分以外の人に遊んでもらう</li>
           </ul>
           <p class="last">活用法の情報収集も、週1回・最大2件に絞って回し始めた</p>
@@ -477,7 +479,7 @@
             コード：<a href="https://github.com/hibohiboo/CarTaGraphEvol">github.com/hibohiboo/CarTaGraphEvol</a>
           </p>
           <aside class="notes">
-            まとめです。体制は、先に立派に作るのではなく、人間が困ったぶんだけ進化させる。ふだんはスマホで遊んで、注文して、マージする。たまにPCでコードを読んで、気づきを検査に変える。この組み合わせで、PCの前に座れなくても開発を続けられています。次は、自分以外の人に遊んでもらいたいと思っています。最後にひとつ。AIの活用法の情報収集も、週1回・最大2件に絞って回し始めました。スマホですぐ遊べるので、よかったら触って、提案をください。ありがとうございました。
+            まとめです。方向は2つです。1つは、人間の確認を最小にすること。AIはいくらでも出力しますが、それを全部人間に読ませると、人間が先に疲れます。人間は遊んでマージするだけにして、守らせたいことは検査で止めます。もう1つは、慎重に進めさせすぎないこと。楽観ロックのように、先に全部を防ごうとせず、ぶつかったときに直す。プレビューやCIがあるので、壊れても気づいて戻せます。だから仕組みも、先に立派に作らず、困ってから足します。この組み合わせで、PCの前に座れなくても開発を続けられています。次は、自分以外の人に遊んでもらいたいと思っています。最後にひとつ。AIの活用法の情報収集も、週1回・最大2件に絞って回し始めました。スマホですぐ遊べるので、よかったら触って、提案をください。ありがとうございました。
           </aside>
         </section>
       </div>
