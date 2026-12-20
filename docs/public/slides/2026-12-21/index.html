@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AIに開発体制を進化させる（2026-12-21）</title>
     <!--
-      自社向けLT（2026-12-21、5〜10分枠・10枚）。2026-12-10 版（../2026-12-10/）を、前回を知らない聴衆向けに直したもの。
+      自社向けLT（2026-12-21、5〜10分枠・11枚）。2026-12-10 版（../2026-12-10/）を、前回を知らない聴衆向けに直したもの。
       本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約5分。
       どのスライドも 1280×720 の枠に収まるよう、見出しは固定の大きさ（34px）にしている。
     -->
@@ -175,6 +175,19 @@
       .reveal table.history td { padding: 0.45em 0.6em; vertical-align: middle; }
       .reveal table.history small { white-space: nowrap; }
 
+      .reveal table.history.big { font-size: 0.85em; }
+      .reveal table.history.big small { font-size: 0.72em; }
+
+      /* 体制の中身を並べる札 */
+      .chips { display: flex; flex-wrap: wrap; gap: 0.4em; font-size: 0.68em; }
+      .chips span {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 999px;
+        padding: 0.3em 0.9em;
+        font-weight: 700;
+      }
+
       /* 遊ぶ画面の3つの入口 */
       .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; text-align: center; }
       .entries .phone { height: 380px; }
@@ -227,14 +240,33 @@
           </aside>
         </section>
 
-        <!-- 2. 背景 -->
+        <!-- 2. 背景：これまでのやり方 -->
         <section>
-          <span class="part p2">背景 ・ 個人開発のゲームブック</span>
+          <span class="part">背景 ・ 個人開発のゲームブック</span>
+          <h2>ゲームと一緒に、開発の進め方も AI と育てていた</h2>
+          <div class="three">
+            <div class="ai"><span class="who">AIと</span>作る</div>
+            <div class="arrow">→</div>
+            <div class="ai"><span class="who">AIと</span>振り返る</div>
+            <div class="arrow">→</div>
+            <div><span class="who">人間が選んで</span>進め方を直す</div>
+          </div>
+          <div class="chips">
+            <span>開発サイクル 8段階</span>
+            <span>AI レビュー 3体並列</span>
+            <span>フック・CI で止める</span>
+            <span>進化ログ</span>
+          </div>
+          <div class="key">直すたびに、進め方の文書が増えていく</div>
+          <aside class="notes">
+            背景です。個人で、ゲームブックをAIと作っています。以前は、ゲームを作るだけでなく、開発の進め方そのものもAIと育てていました。作って、振り返って、改善案を人間が選んで、進め方を直す。開発サイクルは8段階、AIのレビューは3体並列、失敗はフックやCIで止める、変えたことは進化ログに残す。ちゃんとした体制ですが、直すたびに、進め方の文書が増えていきました。
+          </aside>
+        </section>
+
+        <!-- 3. その結果 -->
+        <section>
+          <span class="part p2">その結果</span>
           <h2>体制は立派に育った。ゲームは進まなかった</h2>
-          <p class="intro">
-            個人で、ゲームブックを AI と作っている。何度か作り直してきたが、<br />
-            増えていったのは、ゲームより<strong>進め方の文書</strong>だった
-          </p>
           <table class="history">
             <thead>
               <tr><th>リポジトリ</th><th>進め方の文書</th><th>どうなったか</th></tr>
@@ -247,15 +279,14 @@
           </table>
           <div class="key amber">Adventure のゲームの仕様は約100行。進め方の文書のほうが10倍あった</div>
           <aside class="notes">
-            背景です。個人で、ゲームブックをAIと作っています。何度か作り直してきましたが、増えていったのはゲームではなく、開発の進め方の文書でした。進め方もAIと改善していこうとした結果、体制は立派に育ちましたが、ゲームは進みませんでした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
+            その結果、体制は立派に育ちましたが、ゲームは進みませんでした。何度か作り直しても、増えていったのはゲームではなく進め方の文書でした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
           </aside>
         </section>
 
         <!-- 3. スマホで困ること -->
         <section>
           <span class="part">作り直し ・ CarTaGraphEvol</span>
-          <h2>体制は置いてきて、スマホで困ることだけ解く</h2>
-          <table class="history">
+          <table class="history big">
             <thead>
               <tr><th>PCが無いと困ること</th><th>置き換えたもの</th></tr>
             </thead>
