@@ -22,7 +22,10 @@ AIと**作る** → AIと**振り返る** → 人間が選んで**進め方を�
 
 **直すたびに、進め方の文書が増えていく**
 
+<small>実例（CarTaGraphFantasy）：[開発プロセス](https://hibohiboo.github.io/CarTaGraphFantasy/process/) ／ [体制の進化のタイムライン](https://hibohiboo.github.io/CarTaGraphFantasy/process/timeline) ／ [リポジトリ](https://github.com/hibohiboo/CarTaGraphFantasy)</small>
+
 Note:
+（必要なら、下のリンクから開発プロセスのページやタイムラインを開いて見せる）
 背景です。個人で、ゲームブックをAIと作っています。以前は、ゲームを作るだけでなく、開発の進め方そのものもAIと育てていました。作って、振り返って、改善案を人間が選んで、進め方を直す。開発サイクルは8段階、AIのレビューは3体並列、失敗はフックやCIで止める、変えたことは進化ログに残す。ちゃんとした体制ですが、直すたびに、進め方の文書が増えていきました。
 
 ---
