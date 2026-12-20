@@ -37,6 +37,11 @@ export default defineConfig({
             link: '/slides/2026-12-10/',
             target: '_self',
           },
+          {
+            text: 'AIに開発体制を進化させる（2026-12-21）',
+            link: '/slides/2026-12-21/',
+            target: '_self',
+          },
         ],
       },
     ],

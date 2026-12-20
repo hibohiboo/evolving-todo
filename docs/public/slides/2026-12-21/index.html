@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIに開発体制を進化させる（2026-12-21）</title>
+    <!--
+      自社向けLT（2026-12-21、5〜10分枠・10枚）。2026-12-10 版（../2026-12-10/）を、前回を知らない聴衆向けに直したもの。
+      本文も HTML で書く。ノートは各 section の aside.notes（S キーで開く）。300字/分で約5分。
+      どのスライドも 1280×720 の枠に収まるよう、見出しは固定の大きさ（34px）にしている。
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+    <style>
+      :root {
+        --r-main-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+        --r-heading-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+        --r-main-font-size: 28px;
+        --r-heading-text-transform: none;
+        --r-heading-font-weight: 700;
+        --r-heading-color: #1f2328;
+        --r-heading-letter-spacing: 0;
+        --r-main-color: #1f2328;
+        --r-link-color: #0b6e4f;
+        --r-link-color-hover: #0d8a63;
+        --green: #0b6e4f;
+        --green-bg: #e7f4ee;
+        --amber: #9a5b00;
+        --amber-bg: #fdf3e1;
+        --gray: #656d76;
+        --line: #d0d7de;
+        --card: #f6f8fa;
+      }
+      .reveal .slides { text-align: left; }
+      .reveal .slides > section { box-sizing: border-box; padding: 0 48px; }
+      /* 見出しはテーマの em ではなく px で固定し、長くても2行で枠に収める */
+      .reveal h1 { font-size: 58px; line-height: 1.2; margin: 0 0 0.35em; overflow-wrap: anywhere; }
+      .reveal h2 {
+        font-size: 34px;
+        line-height: 1.35;
+        margin: 0 0 0.75em;
+        padding-left: 0.45em;
+        border-left: 6px solid var(--green);
+        overflow-wrap: anywhere;
+      }
+      .reveal p { margin: 0.4em 0; }
+      .reveal ul { display: block; margin-left: 1.1em; }
+      .reveal li { margin: 0.25em 0; }
+      .reveal small, .muted { color: var(--gray); }
+      .reveal strong { color: var(--green); }
+      .reveal a { text-decoration: underline; text-underline-offset: 3px; }
+
+      /* 話の区切りの見出し */
+      .part {
+        display: inline-block;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25em 0.9em;
+        border-radius: 999px;
+        margin-bottom: 0.7em;
+        color: var(--green);
+        background: var(--green-bg);
+      }
+      .part.p2 { color: var(--amber); background: var(--amber-bg); }
+      .part.common { color: #fff; background: var(--green); }
+
+      /* スライドの前置きの1〜2行 */
+      .intro { font-size: 0.82em; line-height: 1.55; margin: -0.2em 0 0.7em; }
+
+      /* 1枚の結論を下に置く帯 */
+      .key {
+        margin-top: 0.8em;
+        padding: 0.45em 0.8em;
+        border-left: 8px solid var(--green);
+        background: var(--green-bg);
+        font-weight: 700;
+        font-size: 0.9em;
+        line-height: 1.45;
+      }
+      .key.amber { border-color: var(--amber); background: var(--amber-bg); }
+
+      .grid { display: grid; gap: 0.55em; }
+      .g2 { grid-template-columns: 1fr 1fr; }
+      .g3 { grid-template-columns: repeat(3, 1fr); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.6em 0.8em;
+        font-size: 0.75em;
+        line-height: 1.5;
+      }
+      .card h3 { font-size: 1.1em; margin: 0 0 0.35em; color: #1f2328; }
+      .card.good { border-color: var(--green); background: #fff; }
+      .card.bad { border-color: #cf222e; background: #fff; }
+      .card .tag { font-size: 0.8em; font-weight: 700; color: var(--gray); letter-spacing: 0.05em; }
+      .card ul { margin: 0 0 0 1em; }
+
+      /* 横に流れる手順 */
+      .flow { display: flex; align-items: stretch; gap: 0.3em; font-size: 0.66em; }
+      .flow .step {
+        flex: 1;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 0.45em 0.5em;
+        text-align: center;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .flow .step.human { border-color: #1f2328; font-weight: 700; }
+      .flow .step.ai { border-color: var(--green); background: var(--green-bg); }
+      .flow .arrow { align-self: center; color: var(--gray); font-weight: 700; }
+      .legend { font-size: 0.5em; color: var(--gray); margin-top: 0.4em; }
+      .legend b { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; vertical-align: -0.1em; margin: 0 0.2em 0 0.8em; }
+
+      /* 表紙 */
+      .title-slide .lead { font-size: 0.9em; line-height: 1.6; }
+      .title-slide .meta { margin-top: 1.4em; font-size: 0.6em; color: var(--gray); }
+
+      /* まとめの3段 */
+      .three {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+        font-size: 1em;
+        font-weight: 800;
+        margin: 0.2em 0 0.6em;
+      }
+      .three .who { font-size: 0.5em; font-weight: 700; display: block; color: var(--gray); }
+      .three > div {
+        flex: 1;
+        text-align: center;
+        padding: 0.45em 0.2em;
+        border-radius: 14px;
+        border: 3px solid #1f2328;
+      }
+      .three > div.ai { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+      .three .arrow { flex: 0; border: none; color: var(--gray); }
+
+      /* スマホの画面と数字 */
+      .split { display: grid; grid-template-columns: 1fr auto; gap: 1em; align-items: center; }
+      .phones { display: flex; gap: 0.4em; }
+      .phone {
+        margin: 0;
+        width: 230px;
+        height: 400px;
+        border: 6px solid #1f2328;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #f6f1e7;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      }
+      .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; }
+      .stats { margin-top: 0.5em; }
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.45em 0.7em;
+        font-size: 0.6em;
+        line-height: 1.45;
+        color: var(--gray);
+        background: #fff;
+      }
+      .stat b { display: block; font-size: 2.3em; line-height: 1.1; color: #1f2328; }
+      .stat b small { font-size: 0.4em; color: var(--gray); margin-left: 0.15em; }
+      .reveal code { font-size: 0.9em; background: #f0f2f4; padding: 0 0.25em; border-radius: 4px; }
+
+      /* 困ったこと → 足したもの の表 */
+      .reveal table.history { width: 100%; margin: 0; font-size: 0.72em; line-height: 1.4; }
+      .reveal table.history th { font-size: 0.8em; color: var(--gray); border-bottom: 2px solid var(--line); }
+      .reveal table.history td { padding: 0.45em 0.6em; vertical-align: middle; }
+      .reveal table.history small { white-space: nowrap; }
+
+      /* 遊ぶ画面の3つの入口 */
+      .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; text-align: center; }
+      .entries .phone { height: 380px; }
+      .entry .phone { margin: 0 auto 0.4em; }
+      .entry > div { font-size: 0.7em; line-height: 1.45; }
+      .entry h3 { font-size: 1.25em; margin: 0 0 0.1em; }
+
+      /* 最近増えたもの */
+      .recent .card { font-size: 0.8em; padding: 0.8em 1em; }
+      .recent .card h3 { font-size: 1.15em; margin-bottom: 0.5em; }
+      .recent .card li { margin: 0.35em 0; }
+
+      .reveal ul.closing { font-size: 0.82em; margin-top: 0; }
+      .reveal .last { font-size: 0.72em; color: var(--gray); margin-top: 0.6em; }
+      .reveal .links { font-size: 0.62em; margin-top: 0.7em; }
+
+      .back {
+        position: fixed;
+        left: 12px;
+        bottom: 10px;
+        font: 14px system-ui, sans-serif;
+        color: #0b6e4f;
+        z-index: 30;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="../../">← サイトへ戻る</a>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1. タイトル／結論 -->
+        <section class="title-slide">
+          <div class="split">
+            <div>
+              <h1>AIに開発体制を<br />進化させる</h1>
+              <p class="lead">
+                個人で作っているゲームブック<br />
+                <strong>CarTaGraphEvol</strong> を、<br />
+                <strong>スマホだけで回る開発体制</strong>で<br />
+                AIと育てている話
+              </p>
+              <p class="meta">2026-12-21 LT</p>
+            </div>
+            <div class="phones">
+              <figure class="phone"><img src="img/play.webp" alt="作っているゲームブックの、冒険者試験の場面" /></figure>
+            </div>
+          </div>
+          <aside class="notes">
+            AIに開発体制を進化させる、という話をします。個人で、スマホで遊ぶゲームブックを作っています。CarTaGraphEvolといいます。右の画面がそれです。最近、育児でPCの前に座れません。それでも開発を続けたくて、スマホだけで回る開発体制に、AIと作り替えました。
+          </aside>
+        </section>
+
+        <!-- 2. 背景 -->
+        <section>
+          <span class="part p2">背景 ・ 個人開発のゲームブック</span>
+          <h2>体制は立派に育った。ゲームは進まなかった</h2>
+          <p class="intro">
+            個人で、ゲームブックを AI と作っている。何度か作り直してきたが、<br />
+            増えていったのは、ゲームより<strong>進め方の文書</strong>だった
+          </p>
+          <table class="history">
+            <thead>
+              <tr><th>リポジトリ</th><th>進め方の文書</th><th>どうなったか</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CarTaGraphFantasy</td><td>約1000行</td><td>大きくなりすぎて、やりたいことが曖昧に</td></tr>
+              <tr><td>CarTaGraphAdventure</td><td>約1000行</td><td>小さく始めたのに、体制を持ち込んで3日で同じ重さに</td></tr>
+              <tr><td>CarTaGraphBoard</td><td>上限400行</td><td>紙の設計から始めたが、いまの状態が分からず停滞</td></tr>
+            </tbody>
+          </table>
+          <div class="key amber">Adventure のゲームの仕様は約100行。進め方の文書のほうが10倍あった</div>
+          <aside class="notes">
+            背景です。個人で、ゲームブックをAIと作っています。何度か作り直してきましたが、増えていったのはゲームではなく、開発の進め方の文書でした。進め方もAIと改善していこうとした結果、体制は立派に育ちましたが、ゲームは進みませんでした。小さく作り直したAdventureでも、前の体制を持ち込んだので、進め方の文書がゲームの仕様の10倍ありました。次のBoardも、いまどういう状態なのか分からなくなって止まりました。
+          </aside>
+        </section>
+
+        <!-- 3. スマホで困ること -->
+        <section>
+          <span class="part">作り直し ・ CarTaGraphEvol</span>
+          <h2>体制は置いてきて、スマホで困ることだけ解く</h2>
+          <table class="history">
+            <thead>
+              <tr><th>PCが無いと困ること</th><th>置き換えたもの</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>手元で動かして確かめられない</td><td><strong>PR ごとのプレビュー URL</strong></td></tr>
+              <tr><td>見た目が崩れても気づきにくい</td><td><strong>スクリーンショットを CI が比べる</strong>（VRT）</td></tr>
+              <tr><td>時間が細切れで、会話の続きを忘れる</td><td><strong>途中の状態は Issue に書く</strong><br /><small>いまどこまで・次にやること・決めてほしいこと</small></td></tr>
+              <tr><td>長い文書を読めない</td><td><strong>進め方は2ファイル・109行</strong><br /><small>150行を超えるとテストが落ちる</small></td></tr>
+            </tbody>
+          </table>
+          <aside class="notes">
+            そこで、体制は持ち込まずに作り直しました。それがCarTaGraphEvolです。解くのは、スマホで困ることだけです。手元で動かせないので、PRごとにプレビューのURLを出す。見た目はCIがスクリーンショットで比べる。時間が細切れなので、途中の状態はAIにIssueへ書いてもらう。長い文書は読めないので、進め方は109行。150行を超えるとテストが落ちます。
+          </aside>
+        </section>
+
+        <!-- 4. 1回の作業 -->
+        <section>
+          <span class="part">スマホで回す</span>
+          <h2>人間がやるのは、遊ぶ・注文する・マージする</h2>
+          <div class="flow">
+            <div class="step human">遊んで<br />Issue に注文</div>
+            <div class="arrow">→</div>
+            <div class="step ai">AI が<br />1 Issue ＝ 1 PR</div>
+            <div class="arrow">→</div>
+            <div class="step ai">CI がチェックして<br />プレビューを出す</div>
+            <div class="arrow">→</div>
+            <div class="step human">スマホで遊んで<br />マージ</div>
+          </div>
+          <p class="legend"><b style="background: #fff; border: 2px solid #1f2328"></b>人間（スマホ） <b style="background: #e7f4ee; border: 2px solid #0b6e4f"></b>AI・機械</p>
+          <div class="grid g3 stats">
+            <div class="stat"><b>91<small>本</small></b>12/6 に始めて、マージした PR<br /><small>2026-12-20 時点</small></div>
+            <div class="stat"><b>5<small>本</small></b>遊べるシナリオ</div>
+            <div class="stat"><b>朝 7:35</b>12/9 は、2分足らずで<br />3本続けてマージ</div>
+          </div>
+          <div class="key">PCの前の1時間ではなく、スマホの数分で1歩進む</div>
+          <aside class="notes">
+            1回の作業はこうです。人間は、スマホで遊んで、気になったことをIssueに注文します。AIが1つのIssueにつき1つのPRを作り、CIがチェックしてプレビューを出す。人間はそれを遊んで、よければマージします。12月6日に始めて、マージしたPRは昨日の時点で91本。遊べるシナリオは5本になりました。12月9日の朝は、7時35分から続けて3本マージしていました。PCの前の1時間ではなく、スマホの数分で1歩進みます。
+          </aside>
+        </section>
+
+        <!-- 5. 体制の進化 -->
+        <section>
+          <span class="part">体制の進化</span>
+          <h2>困るたびに注文すると、体制のほうが変わる</h2>
+          <table class="history">
+            <thead>
+              <tr><th></th><th>スマホで困った</th><th>AI が体制に足した</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>12/6<br /><small>#29</small></td><td>「ちょっと会話直したいくらいなら、自分でその場でやりたい」</td><td>遊ぶ画面で文を直して、<strong>そのまま PR にするボタン</strong></td></tr>
+              <tr><td>12/6〜7<br /><small>#31 #34</small></td><td>使ってみたら、入力欄がキーボードに隠れる</td><td>報告して、直してもらう（2回）</td></tr>
+              <tr><td>12/8<br /><small>#46</small></td><td>マージしないと、スマホで確かめられない</td><td><strong>PR ごとのプレビュー</strong></td></tr>
+              <tr><td>12/8<br /><small>#58</small></td><td>スクショを撮ってチャットに貼るのが手間</td><td>場面の状態ごと送る<strong>「気づき」ボタン</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="key">先に体制を設計しない。困ってから、1つずつ足す</div>
+          <aside class="notes">
+            ここが今日の本題です。この体制は、最初から設計したものではありません。会話文くらい自分でその場で直したい、と注文したら、遊ぶ画面からPRを作るボタンができました。使ってみると入力欄がキーボードに隠れたので、それも直してもらう。マージ前に確かめたいと言えば、プレビューができる。スクショを貼るのが手間だと言えば、状態ごと送るボタンができる。困ってから、1つずつ足しています。
+          </aside>
+        </section>
+
+        <!-- 6. 遊ぶ画面が開発の入口 -->
+        <section>
+          <span class="part">体制の進化</span>
+          <h2>遊ぶ画面が、そのまま開発の入口になった</h2>
+          <div class="entries">
+            <div class="entry">
+              <figure class="phone"><img src="img/blank.webp" alt="白紙の札に、やりたいことを書く画面" /></figure>
+              <div><h3>提案</h3>手札に無いことを書く<br /><strong>→ Issue</strong></div>
+            </div>
+            <div class="entry">
+              <figure class="phone"><img src="img/report.webp" alt="気づきを書いて送る画面" /></figure>
+              <div><h3>気づき</h3>場面と手札も一緒に送る<br /><strong>→ AI が同じ場面を再現</strong></div>
+            </div>
+            <div class="entry">
+              <figure class="phone"><img src="img/edit.webp" alt="場面の文を書き換える画面" /></figure>
+              <div><h3>文を直す</h3>その場で書き換える<br /><strong>→ PR</strong></div>
+            </div>
+          </div>
+          <aside class="notes">
+            その結果、遊ぶ画面が、そのまま開発の入口になりました。手札に無いことをしたければ、提案としてIssueに。おかしいと思ったら、気づきとして送ると、場面や手札の状態も付くので、AIが同じ場面を再現できます。文は、その場で直してPRにできます。エディタもターミナルも開きません。（時間があれば、ここで実物を見せる）
+          </aside>
+        </section>
+
+        <!-- 7. 落とし穴 -->
+        <section>
+          <span class="part p2">ところが</span>
+          <h2>久しぶりにPCでコードを読んだら、直したい所だらけ</h2>
+          <div class="grid g2">
+            <div class="card good">
+              <h3>スマホから見えていたもの</h3>
+              <ul>
+                <li>CI は緑</li>
+                <li>テストも通っている</li>
+                <li>遊んでも、ちゃんと動く</li>
+              </ul>
+            </div>
+            <div class="card bad">
+              <h3>コードを読んで見えたもの</h3>
+              <ul>
+                <li>遊ぶ画面の関数の複雑度が <b>21</b>、ゲームの中核が <b>18</b></li>
+                <li>同じ型と表示が、3か所に書き写し</li>
+                <li><code>let</code> で書き換えながら進む処理</li>
+              </ul>
+            </div>
+          </div>
+          <div class="key amber">遊んで分かるのは「動くこと」だけ。「直しやすいこと」は見えない</div>
+          <aside class="notes">
+            いい話で終わりたかったのですが、久しぶりにPCの前に座ってコードを読んだら、直したい所だらけでした。CIは緑、テストも通る、遊んでも動く。でも中を見ると、遊ぶ画面の関数の複雑度は21。同じ型が3か所に書き写されていました。スマホで遊んで分かるのは、動くことだけです。直しやすいかどうかは、見えていませんでした。
+          </aside>
+        </section>
+
+        <!-- 8. 検査にする -->
+        <section>
+          <span class="part">体制の進化</span>
+          <h2>読んで気づいたことも、体制に足す</h2>
+          <table class="history">
+            <thead>
+              <tr><th>人間が気づいた</th><th>次から機械が止める</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>関数が複雑すぎる</td><td>循環的複雑度は <strong>10 まで</strong> <small>#79</small></td></tr>
+              <tr><td>同じコードの書き写し</td><td><strong>jscpd</strong> と、自前の lint ルール <small>#82 #83</small></td></tr>
+              <tr><td><code>useEffect</code> の中での読み込み</td><td>自前の <strong>lint ルール</strong> <small>#78</small></td></tr>
+              <tr><td>1つのディレクトリにファイルが多すぎる</td><td><strong>10 ファイルまで</strong>をテストが見張る <small>#78 #89</small></td></tr>
+            </tbody>
+          </table>
+          <div class="key">ルールの文書は増やさず、検査を増やす。<br />スマホに戻っても、AI はこの検査の中で書く</div>
+          <aside class="notes">
+            そこで、直してもらうだけでなく、気づいたことを検査にしました。複雑度は10まで。書き写しは機械が見つける。1つのディレクトリは10ファイルまで。大事なのは、ルールの文書は増やしていないことです。検査にしておけば、私がスマホに戻っても、AIはこの検査の中でコードを書きます。PCの前に座れた数時間が、次のスマホ開発の土台になります。
+          </aside>
+        </section>
+
+        <!-- 9. いま -->
+        <section class="recent">
+          <span class="part">いま</span>
+          <h2>この回し方のまま、ゲームも体制も育っている</h2>
+          <div class="grid g2">
+            <div class="card good">
+              <span class="tag">ゲーム ・ CarTaGraphEvol</span>
+              <h3>遊びの仕組みが増えた</h3>
+              <ul>
+                <li><strong>冒険者の切り替え</strong></li>
+                <li><strong>札を2枚配って選ぶ</strong>仕組み</li>
+              </ul>
+            </div>
+            <div class="card good">
+              <span class="tag">体制</span>
+              <h3>使い回せるものになった</h3>
+              <ul>
+                <li>1つのプロジェクト専用ではない</li>
+                <li><strong>ほかのプロジェクトにも持っていける</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="key">スマホで注文してマージする回し方は変えずに、両方が進んでいる</div>
+          <aside class="notes">
+            最近の様子です。同じ回し方のまま、ゲームには、冒険者を切り替える仕組みや、札を2枚配ってその中から選ぶ仕組みが増えました。体制のほうも、このゲーム専用ではなく、ほかのプロジェクトにも使い回せるものになりました。スマホで注文してマージする、という回し方は変えずに、ゲームも体制も進んでいます。
+          </aside>
+        </section>
+
+        <!-- 10. まとめ -->
+        <section>
+          <span class="part common">まとめ</span>
+          <h2>体制は、人間が困ったぶんだけ進化させる</h2>
+          <div class="three">
+            <div><span class="who">人間が</span>困る・気づく</div>
+            <div class="arrow">→</div>
+            <div class="ai"><span class="who">AIが</span>仕組みにする</div>
+            <div class="arrow">→</div>
+            <div><span class="who">人間が</span>使って確かめる</div>
+          </div>
+          <ul class="closing">
+            <li><strong>ふだんはスマホ</strong>：遊んで、注文して、マージする</li>
+            <li><strong>たまにPC</strong>：コードを読んで、気づきを検査に変える</li>
+            <li>次は、自分以外の人に遊んでもらう</li>
+          </ul>
+          <p class="last">活用法の情報収集も、週1回・最大2件に絞って回し始めた</p>
+          <p class="links">
+            遊ぶ：<a href="https://hibohiboo.github.io/CarTaGraphEvol/">hibohiboo.github.io/CarTaGraphEvol</a><br />
+            コード：<a href="https://github.com/hibohiboo/CarTaGraphEvol">github.com/hibohiboo/CarTaGraphEvol</a>
+          </p>
+          <aside class="notes">
+            まとめです。体制は、先に立派に作るのではなく、人間が困ったぶんだけ進化させる。ふだんはスマホで遊んで、注文して、マージする。たまにPCでコードを読んで、気づきを検査に変える。この組み合わせで、PCの前に座れなくても開発を続けられています。次は、自分以外の人に遊んでもらいたいと思っています。最後にひとつ。AIの活用法の情報収集も、週1回・最大2件に絞って回し始めました。スマホですぐ遊べるので、よかったら触って、提案をください。ありがとうございました。
+          </aside>
+        </section>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        width: 1280,
+        height: 720,
+        margin: 0.06,
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>
